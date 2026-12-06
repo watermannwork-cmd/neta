@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c2410c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>המתכונים שלנו</title>
+<style>
+  :root {
+    --bg: #fdf8f3;
+    --card: #ffffff;
+    --ink: #2b2118;
+    --muted: #8a7a6c;
+    --line: #eadfd3;
+    --accent: #c2410c;
+    --accent-soft: #fde8dc;
+    --ok: #15803d;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Rubik, Arial, sans-serif; font-size: 16px; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg);
+    padding: calc(env(safe-area-inset-top) + 14px) 16px 10px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 10px; font-size: 22px; }
+  .search { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 999px;
+    font-size: 16px; background: var(--card); }
+  main { padding: 14px 16px 110px; max-width: 640px; margin: 0 auto; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--card);
+    border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
+  nav button { flex: 1; border: 0; background: none; padding: 12px 0 10px; font-size: 14px;
+    color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  nav button .ico { font-size: 22px; }
+  nav button.on { color: var(--accent); font-weight: 600; }
+  .fab { position: fixed; left: 18px; bottom: calc(env(safe-area-inset-bottom) + 80px);
+    width: 58px; height: 58px; border-radius: 50%; border: 0; background: var(--accent);
+    color: #fff; font-size: 32px; box-shadow: 0 6px 16px rgba(194,65,12,.35); z-index: 6; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .rcard { background: var(--card); border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--line); cursor: pointer; }
+  .rcard .img { aspect-ratio: 4/3; background: var(--accent-soft) center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center; font-size: 40px; }
+  .rcard .t { padding: 9px 10px 11px; font-weight: 600; font-size: 15px; line-height: 1.3; }
+  .rcard .s { color: var(--muted); font-size: 12px; font-weight: 400; margin-top: 3px; }
+  .empty { text-align: center; color: var(--muted); padding: 50px 20px; line-height: 1.7; }
+  .empty .big { font-size: 48px; }
+  .btn { border: 0; border-radius: 12px; padding: 13px 16px; font-size: 16px; font-weight: 600;
+    background: var(--accent); color: #fff; width: 100%; }
+  .btn.ghost { background: var(--accent-soft); color: var(--accent); }
+  .btn.plain { background: none; color: var(--muted); font-weight: 400; }
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; }
+  /* sheet */
+  .sheet { position: fixed; inset: 0; background: var(--bg); z-index: 20; overflow-y: auto;
+    padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 30px);
+    display: none; }
+  .sheet.open { display: block; }
+  .sheet-inner { max-width: 640px; margin: 0 auto; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .topbar button { border: 0; background: none; font-size: 16px; color: var(--accent); padding: 8px 4px; }
+  label { display: block; font-weight: 600; margin: 16px 0 6px; font-size: 15px; }
+  .hint { color: var(--muted); font-weight: 400; font-size: 13px; }
+  input[type=text], input[type=url], textarea { width: 100%; padding: 12px; border: 1px solid var(--line);
+    border-radius: 12px; font-size: 16px; background: var(--card); font-family: inherit; color: var(--ink); }
+  textarea { min-height: 130px; line-height: 1.6; resize: vertical; }
+  .photo-pick { border: 2px dashed var(--line); border-radius: var(--radius); aspect-ratio: 16/9;
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px;
+    color: var(--muted); background: var(--card) center/cover no-repeat; cursor: pointer; }
+  .hero { width: 100%; aspect-ratio: 16/10; border-radius: var(--radius); background: var(--accent-soft) center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center; font-size: 60px; margin-bottom: 14px; }
+  h2 { font-size: 24px; margin: 4px 0 8px; }
+  h3 { font-size: 17px; margin: 22px 0 8px; }
+  .link { color: var(--accent); word-break: break-all; font-size: 14px; }
+  ul.ing { list-style: none; padding: 0; margin: 0; background: var(--card); border-radius: var(--radius);
+    border: 1px solid var(--line); }
+  ul.ing li { padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  ul.ing li:last-child { border-bottom: 0; }
+  ol.steps { padding-inline-start: 22px; line-height: 1.7; margin: 0; }
+  ol.steps li { margin-bottom: 8px; }
+  /* shopping */
+  .add-row { display: flex; gap: 8px; margin-bottom: 14px; }
+  .add-row input { flex: 1; }
+  .add-row button { width: auto; padding: 0 18px; }
+  .shop { background: var(--card); border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-bottom: 1px solid var(--line); }
+  .item:last-child { border-bottom: 0; }
+  .item .chk { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--line); flex: none;
+    display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; }
+  .item.done .chk { background: var(--ok); border-color: var(--ok); }
+  .item .nm { flex: 1; }
+  .item.done .nm { text-decoration: line-through; color: var(--muted); }
+  .item .from { color: var(--muted); font-size: 12px; display: block; }
+  .item .x { border: 0; background: none; color: var(--muted); font-size: 20px; padding: 0 4px; }
+  .section-title { color: var(--muted); font-size: 13px; margin: 18px 4px 6px; }
+  .toast { position: fixed; bottom: calc(env(safe-area-inset-bottom) + 90px); left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px;
+    opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 30; white-space: nowrap; }
+  .toast.show { opacity: 1; }
+  .pickrow { display: flex; align-items: center; gap: 10px; padding: 10px 2px; }
+  .pickrow input { width: 22px; height: 22px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="title">📖 המתכונים שלנו</h1>
+  <input id="search" class="search" type="search" placeholder="חיפוש מתכון...">
+</header>
+
+<main id="main"></main>
+
+<button class="fab" id="fab" aria-label="הוספת מתכון">+</button>
+
+<nav>
+  <button id="tab-recipes" class="on"><span class="ico">🍲</span>מתכונים</button>
+  <button id="tab-shop"><span class="ico">🛒</span>רשימת קניות</button>
+</nav>
+
+<!-- view recipe -->
+<div class="sheet" id="view"><div class="sheet-inner" id="view-inner"></div></div>
+<!-- edit recipe -->
+<div class="sheet" id="edit"><div class="sheet-inner">
+  <div class="topbar">
+    <button id="edit-cancel">ביטול</button>
+    <strong id="edit-heading">מתכון חדש</strong>
+    <button id="edit-save" style="font-weight:700">שמירה</button>
+  </div>
+  <div class="photo-pick" id="photo-pick"><span style="font-size:34px">📷</span><span>הוספת תמונה</span></div>
+  <input type="file" id="photo-input" accept="image/*" hidden>
+  <label>שם המתכון</label>
+  <input type="text" id="f-title" placeholder="למשל: עוגת שוקולד של סבתא">
+  <label>קישור <span class="hint">(לא חובה)</span></label>
+  <input type="url" id="f-link" placeholder="https://..." dir="ltr">
+  <label>מצרכים <span class="hint">— כל מצרך בשורה נפרדת</span></label>
+  <textarea id="f-ing" placeholder="2 כוסות קמח&#10;3 ביצים&#10;1 כוס סוכר"></textarea>
+  <label>אופן ההכנה <span class="hint">— כל שלב בשורה נפרדת</span></label>
+  <textarea id="f-steps" placeholder="מחממים תנור ל-180 מעלות&#10;מערבבים את כל המצרכים"></textarea>
+  <div style="height:20px"></div>
+  <button class="btn plain" id="edit-delete" style="color:#b91c1c">מחיקת המתכון</button>
+</div></div>
+<!-- pick ingredients to shopping list -->
+<div class="sheet" id="pick"><div class="sheet-inner" id="pick-inner"></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========= שכבת שמירה =========
+   כרגע: שמירה בטלפון (localStorage).
+   בשלב הבא: אותן פונקציות יעבדו מול Firebase — כך שכל המשפחה תראה את אותם נתונים. */
+const store = {
+  key: 'neta-recipes-v1',
+  load() {
+    try { return JSON.parse(localStorage.getItem(this.key)) || { recipes: [], shop: [] }; }
+    catch { return { recipes: [], shop: [] }; }
+  },
+  save(data) {
+    try { localStorage.setItem(this.key, JSON.stringify(data)); return true; }
+    catch (e) { toast('אין מספיק מקום לשמירה 😕'); return false; }
+  }
+};
+
+let db = store.load();
+let tab = 'recipes';
+let editingId = null;
+let editPhoto = null;
+
+const $ = id => document.getElementById(id);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lines = s => (s || '').split('\n').map(x => x.trim()).filter(Boolean);
+const persist = () => store.save(db);
+
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800);
+}
+function openSheet(id) { $(id).classList.add('open'); $(id).scrollTop = 0; document.body.style.overflow = 'hidden'; }
+function closeSheet(id) { $(id).classList.remove('open');
+  if (!document.querySelector('.sheet.open')) document.body.style.overflow = ''; }
+
+/* ========= מסך ראשי ========= */
+function render() {
+  $('tab-recipes').classList.toggle('on', tab === 'recipes');
+  $('tab-shop').classList.toggle('on', tab === 'shop');
+  $('search').style.display = tab === 'recipes' ? '' : 'none';
+  $('fab').style.display = tab === 'recipes' ? '' : 'none';
+  $('title').textContent = tab === 'recipes' ? '📖 המתכונים שלנו' : '🛒 רשימת קניות';
+  tab === 'recipes' ? renderRecipes() : renderShop();
+}
+
+function renderRecipes() {
+  const q = $('search').value.trim();
+  const list = db.recipes
+    .filter(r => !q || r.title.includes(q) || (r.ingredients || []).some(i => i.includes(q)))
+    .sort((a, b) => b.created - a.created);
+  if (!db.recipes.length) {
+    $('main').innerHTML = `<div class="empty"><div class="big">🍳</div>
+      עדיין אין מתכונים.<br>לחצי על <b>+</b> כדי להוסיף את הראשון!</div>`;
+    return;
+  }
+  if (!list.length) { $('main').innerHTML = `<div class="empty">לא נמצא מתכון עם "${esc(q)}"</div>`; return; }
+  $('main').innerHTML = '<div class="grid">' + list.map(r => `
+    <div class="rcard" data-id="${r.id}">
+      <div class="img" style="${r.photo ? `background-image:url(${r.photo})` : ''}">${r.photo ? '' : '🍽️'}</div>
+      <div class="t">${esc(r.title)}<div class="s">${(r.ingredients || []).length} מצרכים</div></div>
+    </div>`).join('') + '</div>';
+  document.querySelectorAll('.rcard').forEach(el => el.onclick = () => showRecipe(el.dataset.id));
+}
+
+function renderShop() {
+  const open = db.shop.filter(i => !i.done), done = db.shop.filter(i => i.done);
+  const itemHtml = i => `<div class="item ${i.done ? 'done' : ''}" data-id="${i.id}">
+      <div class="chk">${i.done ? '✓' : ''}</div>
+      <div class="nm">${esc(i.name)}${i.from ? `<span class="from">${esc(i.from)}</span>` : ''}</div>
+      <button class="x" data-del="${i.id}">×</button></div>`;
+  $('main').innerHTML = `
+    <div class="add-row">
+      <input type="text" id="shop-new" placeholder="הוספת פריט...">
+      <button class="btn" id="shop-add">הוסף</button>
+    </div>
+    ${!db.shop.length ? `<div class="empty"><div class="big">🧺</div>הרשימה ריקה.<br>
+       אפשר להוסיף פריטים כאן, או מתוך מתכון.</div>` : ''}
+    ${open.length ? `<div class="shop">${open.map(itemHtml).join('')}</div>` : ''}
+    ${done.length ? `<div class="section-title">נקנו (${done.length})</div><div class="shop">${done.map(itemHtml).join('')}</div>
+      <div style="height:14px"></div><button class="btn ghost" id="shop-clear-done">ניקוי מה שנקנה</button>` : ''}
+    ${db.shop.length ? `<button class="btn plain" id="shop-clear-all">ריקון כל הרשימה</button>` : ''}`;
+
+  const add = () => {
+    const v = $('shop-new').value.trim(); if (!v) return;
+    db.shop.push({ id: uid(), name: v, done: false }); persist(); render(); $('shop-new').focus();
+  };
+  $('shop-add').onclick = add;
+  $('shop-new').onkeydown = e => { if (e.key === 'Enter') add(); };
+  document.querySelectorAll('.item').forEach(el => el.onclick = e => {
+    if (e.target.dataset.del) { db.shop = db.shop.filter(i => i.id !== e.target.dataset.del); persist(); render(); return; }
+    const it = db.shop.find(i => i.id === el.dataset.id); it.done = !it.done; persist(); render();
+  });
+  if ($('shop-clear-done')) $('shop-clear-done').onclick = () => { db.shop = db.shop.filter(i => !i.done); persist(); render(); };
+  if ($('shop-clear-all')) $('shop-clear-all').onclick = () => {
+    if (confirm('לרוקן את כל רשימת הקניות?')) { db.shop = []; persist(); render(); } };
+}
+
+/* ========= צפייה במתכון ========= */
+function showRecipe(id) {
+  const r = db.recipes.find(x => x.id === id); if (!r) return;
+  $('view-inner').innerHTML = `
+    <div class="topbar"><button id="v-back">→ חזרה</button><button id="v-edit">עריכה</button></div>
+    <div class="hero" style="${r.photo ? `background-image:url(${r.photo})` : ''}">${r.photo ? '' : '🍽️'}</div>
+    <h2>${esc(r.title)}</h2>
+    ${r.link ? `<a class="link" href="${esc(r.link)}" target="_blank" rel="noopener">🔗 למתכון המקורי</a>` : ''}
+    ${(r.ingredients || []).length ? `<h3>מצרכים</h3><ul class="ing">${r.ingredients.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+      <div style="height:12px"></div><button class="btn" id="v-shop">🛒 הוספה לרשימת הקניות</button>` : ''}
+    ${(r.steps || []).length ? `<h3>אופן ההכנה</h3><ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}`;
+  $('v-back').onclick = () => closeSheet('view');
+  $('v-edit').onclick = () => openEdit(id);
+  if ($('v-shop')) $('v-shop').onclick = () => pickIngredients(r);
+  openSheet('view');
+}
+
+/* בחירת מצרכים לרשימה */
+function pickIngredients(r) {
+  $('pick-inner').innerHTML = `
+    <div class="topbar"><button id="p-cancel">ביטול</button><strong>מה צריך לקנות?</strong><button id="p-ok" style="font-weight:700">הוספה</button></div>
+    <p class="hint" style="margin:0 0 8px">הורידי סימון ממה שכבר יש בבית</p>
+    ${r.ingredients.map((i, n) => `<label class="pickrow" style="font-weight:400;margin:0">
+      <input type="checkbox" checked data-n="${n}"> ${esc(i)}</label>`).join('')}`;
+  $('p-cancel').onclick = () => closeSheet('pick');
+  $('p-ok').onclick = () => {
+    let added = 0;
+    document.querySelectorAll('#pick-inner input:checked').forEach(c => {
+      const name = r.ingredients[c.dataset.n];
+      if (!db.shop.some(s => !s.done && s.name === name)) { db.shop.push({ id: uid(), name, from: r.title, done: false }); added++; }
+    });
+    persist(); closeSheet('pick'); toast(`נוספו ${added} פריטים לרשימה 🛒`);
+  };
+  openSheet('pick');
+}
+
+/* ========= הוספה / עריכה ========= */
+function openEdit(id) {
+  editingId = id || null;
+  const r = id ? db.recipes.find(x => x.id === id) : {};
+  editPhoto = r.photo || null;
+  $('edit-heading').textContent = id ? 'עריכת מתכון' : 'מתכון חדש';
+  $('f-title').value = r.title || '';
+  $('f-link').value = r.link || '';
+  $('f-ing').value = (r.ingredients || []).join('\n');
+  $('f-steps').value = (r.steps || []).join('\n');
+  $('edit-delete').style.display = id ? '' : 'none';
+  setPhotoPreview();
+  openSheet('edit');
+}
+function setPhotoPreview() {
+  const p = $('photo-pick');
+  p.style.backgroundImage = editPhoto ? `url(${editPhoto})` : '';
+  p.innerHTML = editPhoto ? '' : '<span style="font-size:34px">📷</span><span>הוספת תמונה</span>';
+}
+$('photo-pick').onclick = () => $('photo-input').click();
+$('photo-input').onchange = e => {
+  const file = e.target.files[0]; if (!file) return;
+  const img = new Image();
+  img.onload = () => {   // מקטינים את התמונה כדי שלא תתפוס הרבה מקום
+    const max = 900, s = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = img.width * s; c.height = img.height * s;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    editPhoto = c.toDataURL('image/jpeg', 0.75);
+    URL.revokeObjectURL(img.src); setPhotoPreview();
+  };
+  img.src = URL.createObjectURL(file);
+  e.target.value = '';
+};
+$('edit-cancel').onclick = () => closeSheet('edit');
+$('edit-save').onclick = () => {
+  const title = $('f-title').value.trim();
+  if (!title) { toast('צריך לתת שם למתכון'); $('f-title').focus(); return; }
+  const data = { title, link: $('f-link').value.trim(), ingredients: lines($('f-ing').value),
+                 steps: lines($('f-steps').value), photo: editPhoto };
+  if (editingId) Object.assign(db.recipes.find(x => x.id === editingId), data);
+  else db.recipes.push({ id: uid(), created: Date.now(), ...data });
+  if (!persist()) return;
+  closeSheet('edit');
+  if (editingId) showRecipe(editingId); else closeSheet('view');
+  render(); toast('המתכון נשמר ✓');
+};
+$('edit-delete').onclick = () => {
+  if (!confirm('למחוק את המתכון?')) return;
+  db.recipes = db.recipes.filter(x => x.id !== editingId); persist();
+  closeSheet('edit'); closeSheet('view'); render(); toast('המתכון נמחק');
+};
+
+/* ========= ניווט ========= */
+$('fab').onclick = () => openEdit();
+$('tab-recipes').onclick = () => { tab = 'recipes'; render(); };
+$('tab-shop').onclick = () => { tab = 'shop'; render(); };
+$('search').oninput = renderRecipes;
+
+render();
+</script>
+</body>
+</html>
